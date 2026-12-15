@@ -1,0 +1,39 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 254 >>
+stream
+BT /F1 9 Tf 36 800 Td
+(Lyra rev-A - light-pipe-st) Tj
+0 -12 Td
+(LightPipeArray_ST clear PC optical) Tj
+0 -12 Td
+(LED_PWR, LED1-3, LED_IOPWR dia 2.0; LED_K1-4 dia 1.6 at y49) Tj
+0 -12 Td
+(Entry z=10.9; exit z=37.0; length 26.1; optical faces SPI A2) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000546 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+616
+%%EOF

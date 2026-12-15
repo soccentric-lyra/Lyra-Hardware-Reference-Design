@@ -1,0 +1,1342 @@
+product: Lyra
+revision: rev-A
+generated: '2026-12-08'
+connectors:
+  J_PWR:
+    ref: J1
+    description: 24 V DC logic supply pluggable terminal
+    mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+    footprint: Lyra:J_PWR
+    pins:
+    - pin: '1'
+      net: 24V
+      mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+      footprint: Lyra:J_PWR
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: 24V
+      mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+      footprint: Lyra:J_PWR
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: GND
+      mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+      footprint: Lyra:J_PWR
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: GND
+      mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+      footprint: Lyra:J_PWR
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: FE
+      mpn: Phoenix Contact MSTBA 2,5/5-G-5,08
+      footprint: Lyra:J_PWR
+      variant: ALL
+      dnp: false
+  J_DI:
+    ref: J11
+    description: DI 1-16 terminal, IEC 61131-2 Type 3
+    mpn: Phoenix Contact MC 1,5/18-G-3,5
+    footprint: Lyra:J_DI
+    pins:
+    - pin: '1'
+      net: DI1
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: DI2
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: DI3
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: DI4
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: DI5
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: DI6
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: DI7
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: DI8
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: 0V_IO
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: DI9
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '11'
+      net: DI10
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '12'
+      net: DI11
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '13'
+      net: DI12
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '14'
+      net: DI13
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '15'
+      net: DI14
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '16'
+      net: DI15
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '17'
+      net: DI16
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+    - pin: '18'
+      net: 0V_IO
+      mpn: Phoenix Contact MC 1,5/18-G-3,5
+      footprint: Lyra:J_DI
+      variant: ALL
+      dnp: false
+  J_DO:
+    ref: J12
+    description: DO 1-8 high-side terminal
+    mpn: raised angled 3.5 mm header, 10 pos
+    footprint: Lyra:J_DO
+    pins:
+    - pin: '1'
+      net: DO1
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: DO2
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: DO3
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: DO4
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: DO5
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: DO6
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: DO7
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: DO8
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: 0V_IO
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: 0V_IO
+      mpn: raised angled 3.5 mm header, 10 pos
+      footprint: Lyra:J_DO
+      variant: ALL
+      dnp: false
+  J_PIO:
+    ref: J10
+    description: 24 V isolated I/O supply input
+    mpn: raised angled 3.5 mm header, 4 pos
+    footprint: Lyra:J_PIO
+    pins:
+    - pin: '1'
+      net: 24V_IO_IN
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_PIO
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: 24V_IO_IN
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_PIO
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: 0V_IO
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_PIO
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: 0V_IO
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_PIO
+      variant: ALL
+      dnp: false
+  J_RLY1:
+    ref: J13
+    description: RELAY 1-2 terminal, SELV <= 30 V 2 A
+    mpn: Phoenix Contact MC 1,5/6-G-3,5
+    footprint: Lyra:J_RLY1
+    pins:
+    - pin: '1'
+      net: K1_NO
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: K1_COM
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: K1_NC
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: K2_NO
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: K2_COM
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: K2_NC
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_RLY1
+      variant: ALL
+      dnp: false
+  J_RLY2:
+    ref: J14
+    description: RELAY 3-4 terminal, SELV <= 30 V 2 A
+    mpn: raised angled 3.5 mm header, 6 pos
+    footprint: Lyra:J_RLY2
+    pins:
+    - pin: '1'
+      net: K3_NO
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: K3_COM
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: K3_NC
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: K4_NO
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: K4_COM
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: K4_NC
+      mpn: raised angled 3.5 mm header, 6 pos
+      footprint: Lyra:J_RLY2
+      variant: ALL
+      dnp: false
+  J_AI:
+    ref: J15
+    description: AI 1-4 terminal, 0-10 V / 4-20 mA, loop supply
+    mpn: Phoenix Contact MC 1,5/11-G-3,5
+    footprint: Lyra:J_AI
+    pins:
+    - pin: '1'
+      net: AI1_CONN
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: AGND
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: AI2_CONN
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: AGND
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: LOOP24
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: AI3_CONN
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: AGND
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: AI4_CONN
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: AGND
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: LOOP24
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+    - pin: '11'
+      net: AGND
+      mpn: Phoenix Contact MC 1,5/11-G-3,5
+      footprint: Lyra:J_AI
+      variant: ALL
+      dnp: false
+  J_AO:
+    ref: J17
+    description: AO 1-2 terminal, 0-10 V / 4-20 mA
+    mpn: raised angled 3.5 mm header, 4 pos
+    footprint: Lyra:J_AO
+    pins:
+    - pin: '1'
+      net: AO1_OUT
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_AO
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: AGND
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_AO
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: AO2_OUT
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_AO
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: AGND
+      mpn: raised angled 3.5 mm header, 4 pos
+      footprint: Lyra:J_AO
+      variant: ALL
+      dnp: false
+  J_232:
+    ref: J20
+    description: RS-232 local terminal, not isolated
+    mpn: raised angled 3.5 mm header, 5 pos
+    footprint: Lyra:J_232
+    pins:
+    - pin: '1'
+      net: RS232_TX
+      mpn: raised angled 3.5 mm header, 5 pos
+      footprint: Lyra:J_232
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: RS232_RX
+      mpn: raised angled 3.5 mm header, 5 pos
+      footprint: Lyra:J_232
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: RS232_RTS
+      mpn: raised angled 3.5 mm header, 5 pos
+      footprint: Lyra:J_232
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: RS232_CTS
+      mpn: raised angled 3.5 mm header, 5 pos
+      footprint: Lyra:J_232
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: GND
+      mpn: raised angled 3.5 mm header, 5 pos
+      footprint: Lyra:J_232
+      variant: ALL
+      dnp: false
+  J_CAN:
+    ref: J18
+    description: CAN 1-2 isolated terminal
+    mpn: Phoenix Contact MC 1,5/6-G-3,5
+    footprint: Lyra:J_CAN
+    pins:
+    - pin: '1'
+      net: CAN1_H
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: CAN1_L
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: GND_ISO1
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: CAN2_H
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: CAN2_L
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: GND_ISO2
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_CAN
+      variant: ALL
+      dnp: false
+  J_485:
+    ref: J19
+    description: RS-485 1-2 isolated terminal
+    mpn: Phoenix Contact MC 1,5/6-G-3,5
+    footprint: Lyra:J_485
+    pins:
+    - pin: '1'
+      net: RS485_1A
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: RS485_1B
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: GND_ISO3
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: RS485_2A
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: RS485_2B
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: GND_ISO4
+      mpn: Phoenix Contact MC 1,5/6-G-3,5
+      footprint: Lyra:J_485
+      variant: ALL
+      dnp: false
+  J_ENC:
+    ref: J21
+    description: ENC 1-2 RS-422 terminal
+    mpn: Phoenix Contact MC 1,5/16-G-3,5
+    footprint: Lyra:J_ENC
+    pins:
+    - pin: '1'
+      net: ENC1_A+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: ENC1_A-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: ENC1_B+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: ENC1_B-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: ENC1_Z+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: ENC1_Z-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: 5V_ENC
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: GND
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: ENC2_A+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: ENC2_A-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '11'
+      net: ENC2_B+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '12'
+      net: ENC2_B-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '13'
+      net: ENC2_Z+
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '14'
+      net: ENC2_Z-
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '15'
+      net: 5V_ENC
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+    - pin: '16'
+      net: GND
+      mpn: Phoenix Contact MC 1,5/16-G-3,5
+      footprint: Lyra:J_ENC
+      variant: ALL
+      dnp: false
+  J_TMP:
+    ref: J16
+    description: RTD 1-2 / TC 1-2 terminal
+    mpn: raised angled 3.5 mm header, 12 pos
+    footprint: Lyra:J_TMP
+    pins:
+    - pin: '1'
+      net: RTD1_F+
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: RTD1_S+
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: RTD1_S-
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: RTD1_F-
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: RTD2_F+
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: RTD2_S+
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: RTD2_S-
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: RTD2_F-
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: TC1_P
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: TC1_N
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '11'
+      net: TC2_P
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+    - pin: '12'
+      net: TC2_N
+      mpn: raised angled 3.5 mm header, 12 pos
+      footprint: Lyra:J_TMP
+      variant: ALL
+      dnp: false
+  J_ETH:
+    ref: J5
+    description: 10/100 vertical top-entry RJ45 magjack with LEDs
+    mpn: Wurth WE-RJ45 LAN vertical
+    footprint: Lyra:J_ETH
+    pins:
+    - pin: '1'
+      net: ETH_TX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: ETH_TX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: ETH_RX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: ETH_RX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+    - pin: '13'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+    - pin: '14'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ETH
+      variant: ALL
+      dnp: false
+  J_ECAT1:
+    ref: J6
+    description: EtherCAT vertical RJ45 magjack
+    mpn: Wurth WE-RJ45 LAN vertical
+    footprint: Lyra:J_ECAT1
+    pins:
+    - pin: '1'
+      net: ECAT0_TX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+    - pin: '2'
+      net: ECAT0_TX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+    - pin: '3'
+      net: ECAT0_RX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+    - pin: '4'
+      net: ECAT0_RX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+    - pin: '13'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+    - pin: '14'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT1
+      variant: FULL
+      dnp: false
+  J_ECAT2:
+    ref: J7
+    description: EtherCAT vertical RJ45 magjack
+    mpn: Wurth WE-RJ45 LAN vertical
+    footprint: Lyra:J_ECAT2
+    pins:
+    - pin: '1'
+      net: ECAT1_TX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+    - pin: '2'
+      net: ECAT1_TX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+    - pin: '3'
+      net: ECAT1_RX_P
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+    - pin: '4'
+      net: ECAT1_RX_N
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+    - pin: '13'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+    - pin: '14'
+      net: GND
+      mpn: Wurth WE-RJ45 LAN vertical
+      footprint: Lyra:J_ECAT2
+      variant: FULL
+      dnp: false
+  J_SVC:
+    ref: J8
+    description: Service USB-C 2.0 vertical receptacle
+    mpn: Wurth 632723300011
+    footprint: Lyra:J_SVC
+    pins:
+    - pin: '1'
+      net: SVC_VBUS
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: GND
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: SVC_CC1
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: SVC_CC2
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: USB_SVC_DP
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: USB_SVC_DM
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: GND
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_SVC
+      variant: ALL
+      dnp: false
+  J_USB:
+    ref: J9
+    description: User USB-C vertical receptacle
+    mpn: Wurth 632723300011
+    footprint: Lyra:J_USB
+    pins:
+    - pin: '1'
+      net: USB_VBUS
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: GND
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: USB_CC1
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: USB_CC2
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: USB_DP
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: USB_DM
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: GND
+      mpn: Wurth 632723300011
+      footprint: Lyra:J_USB
+      variant: ALL
+      dnp: false
+  J_SD:
+    ref: J4
+    description: microSD push-push socket, SPI4 mode
+    mpn: Molex 104031-0811
+    footprint: Lyra:J_SD
+    pins:
+    - pin: '1'
+      net: SPI4_MISO
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: SD_CS
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: SPI4_MOSI
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: SPI4_SCK
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: +3V3
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: GND
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: SD_CD
+      mpn: Molex 104031-0811
+      footprint: Lyra:J_SD
+      variant: ALL
+      dnp: false
+  J_TC:
+    ref: J2
+    description: Tag-Connect TC2030 SWD pads
+    mpn: TC2030-CTX-NL pads
+    footprint: Lyra:J_TC
+    pins:
+    - pin: '1'
+      net: +3V3
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: SWDIO
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: NRST
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: SWCLK
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: GND
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: SWO
+      mpn: TC2030-CTX-NL pads
+      footprint: Lyra:J_TC
+      variant: ALL
+      dnp: false
+  J_SWD:
+    ref: J3
+    description: 10-pin Cortex debug header (DNP hand-fit)
+    mpn: FTSH-105-01-L-DV-K
+    footprint: Lyra:J_SWD
+    pins:
+    - pin: '1'
+      net: +3V3
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '2'
+      net: SWDIO
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '3'
+      net: GND
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '4'
+      net: SWCLK
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '5'
+      net: GND
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '6'
+      net: SWO
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '9'
+      net: GND
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+    - pin: '10'
+      net: NRST
+      mpn: FTSH-105-01-L-DV-K
+      footprint: Lyra:J_SWD
+      variant: ALL
+      dnp: true
+  J_EXP:
+    ref: J22
+    description: '2x10 internal expansion header: PWM, CAN3, I2C4, PPS'
+    mpn: Samtec FTSH-110-01-L-DV-K
+    footprint: Lyra:J_EXP
+    pins:
+    - pin: '1'
+      net: +3V3
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: +5V
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: PWM1
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: PWM2
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: PWM3
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: PWM4
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: PWM5
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: PWM6
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '9'
+      net: CAN3_H
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '10'
+      net: CAN3_L
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '11'
+      net: I2C4_SCL
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '12'
+      net: I2C4_SDA
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '13'
+      net: PPS_OUT
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '14'
+      net: GND
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '15'
+      net: EXP_SPARE1
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '16'
+      net: EXP_SPARE2
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '17'
+      net: GND
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '18'
+      net: GND
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '19'
+      net: GND
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+    - pin: '20'
+      net: GND
+      mpn: Samtec FTSH-110-01-L-DV-K
+      footprint: Lyra:J_EXP
+      variant: ALL
+      dnp: false
+  SW_CFG:
+    ref: SW4
+    description: '4-position DIP: CAN1/2 and RS-485 1/2 termination'
+    mpn: TDA04H0SB1
+    footprint: Lyra:SW_CFG
+    pins:
+    - pin: '1'
+      net: RS485_1A
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: RS485_1_TERM
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: RS485_2A
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '4'
+      net: RS485_2_TERM
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '5'
+      net: CAN1_H
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '6'
+      net: CAN1_TERM
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '7'
+      net: CAN2_H
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+    - pin: '8'
+      net: CAN2_TERM
+      mpn: TDA04H0SB1
+      footprint: Lyra:SW_CFG
+      variant: ALL
+      dnp: false
+  SW_BOOT0:
+    ref: SW3
+    description: BOOT0 slide switch
+    mpn: JS102011SAQN
+    footprint: Lyra:SW_BOOT0
+    pins:
+    - pin: '1'
+      net: +3V3
+      mpn: JS102011SAQN
+      footprint: Lyra:SW_BOOT0
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: BOOT0
+      mpn: JS102011SAQN
+      footprint: Lyra:SW_BOOT0
+      variant: ALL
+      dnp: false
+    - pin: '3'
+      net: GND
+      mpn: JS102011SAQN
+      footprint: Lyra:SW_BOOT0
+      variant: ALL
+      dnp: false
+  SW_RST:
+    ref: SW1
+    description: Reset tact switch
+    mpn: KMR231NG LFS
+    footprint: Lyra:SW_RST
+    pins:
+    - pin: '1'
+      net: NRST
+      mpn: KMR231NG LFS
+      footprint: Lyra:SW_RST
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: GND
+      mpn: KMR231NG LFS
+      footprint: Lyra:SW_RST
+      variant: ALL
+      dnp: false
+  SW_B1:
+    ref: SW2
+    description: User / bootloader tact switch
+    mpn: KMR231NG LFS
+    footprint: Lyra:SW_B1
+    pins:
+    - pin: '1'
+      net: B1_N
+      mpn: KMR231NG LFS
+      footprint: Lyra:SW_B1
+      variant: ALL
+      dnp: false
+    - pin: '2'
+      net: GND
+      mpn: KMR231NG LFS
+      footprint: Lyra:SW_B1
+      variant: ALL
+      dnp: false

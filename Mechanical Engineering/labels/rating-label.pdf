@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 617 >>
+stream
+BT /F1 9 Tf 36 800 Td
+(Lyra rev-A  Industrial I/O Controller) Tj
+0 -12 Td
+(24 V DC 0.6 A \(0.8 A at 18 V\) logic) Tj
+0 -12 Td
+(24 V DC 4.2 A I/O field supply) Tj
+0 -12 Td
+(SELV/PELV only; relay contacts <= 30 V 2 A) Tj
+0 -12 Td
+(-25...+50 C ambient; full rated load to +40 C;) Tj
+0 -12 Td
+(+40...+50 C: total DO and relay current) Tj
+0 -12 Td
+(derated linearly to 50 % at +50 C) Tj
+0 -12 Td
+(RS-232 NOT ISOLATED: local equipment on) Tj
+0 -12 Td
+(the same earth only. IP20. CE UKCA WEEE.) Tj
+0 -12 Td
+(Vertical on horizontal TS35 rail, >=30 mm free above/below) Tj
+0 -12 Td
+(Serial / MAC QR:  __________________) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000909 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+979
+%%EOF

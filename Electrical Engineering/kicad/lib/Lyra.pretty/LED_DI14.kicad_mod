@@ -1,0 +1,109 @@
+(footprint "LED_DI14"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "a3ed0394-bfe7-4b0d-8f37-450bf8e741fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "LED_DI14"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d21808e8-c53d-46f8-8133-4829f2b3b166")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "686eaf53-cc27-4fd6-9b3d-29488219ab86")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "399e37ae-2b3b-434d-a5ea-2b31f3c5b2c5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.1 -0.45)
+		(end 1.1 0.45)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c47c5c72-1d19-4416-8d6d-063928f255b3")
+	)
+	(fp_rect
+		(start -1.35 -0.7)
+		(end 1.35 0.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f466bd59-406b-4503-8dc7-52ad216e50a2")
+	)
+	(fp_rect
+		(start -1.1 -0.45)
+		(end 1.1 0.45)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "86089d33-6210-4897-9b9a-66b8fe1009a2")
+	)
+	(pad "1" smd rect
+		(at -0.616 0)
+		(size 0.55 0.495)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "3a7d3cbe-61f1-4a1b-8988-0b008d905ad2")
+	)
+	(pad "2" smd rect
+		(at 0.616 0)
+		(size 0.55 0.495)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "c3b5e74e-9808-4fc7-a342-d92bcd6772ec")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/Lyra.3dshapes/LED_DI14.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

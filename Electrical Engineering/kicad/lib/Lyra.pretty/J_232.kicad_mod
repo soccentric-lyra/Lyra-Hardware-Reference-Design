@@ -1,0 +1,140 @@
+(footprint "J_232"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "a0d46c46-4232-4744-92af-dc5f8593161e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "J_232"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f3aa464e-e71b-424f-95a1-2fbf2163b236")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d98caa7c-5d95-47e4-96bc-feea205fd905")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af137757-7c2e-4e04-9061-675b720b6ab8")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -9.5 -2)
+		(end 9.5 2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "ebf695e6-ac68-43d8-9a0c-b5d2c66c8089")
+	)
+	(fp_rect
+		(start -9.75 -2.25)
+		(end 9.75 2.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cdd045cf-8236-4472-906f-a54b6ac1f06c")
+	)
+	(fp_rect
+		(start -9.5 -2)
+		(end 9.5 2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "547e30f5-ff53-46ce-b00a-1db2bfa28b3a")
+	)
+	(pad "1" thru_hole rect
+		(at -7 0)
+		(size 1.75 1.75)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "a09f9fc7-70d3-42b7-ad86-18312f1a21bf")
+	)
+	(pad "2" thru_hole rect
+		(at -3.5 0)
+		(size 1.75 1.75)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "f51645d5-c7eb-4599-9b01-d621a90f9a62")
+	)
+	(pad "3" thru_hole rect
+		(at 0 0)
+		(size 1.75 1.75)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "840955bb-45ac-46a3-b764-dd49711c9dd4")
+	)
+	(pad "4" thru_hole rect
+		(at 3.5 0)
+		(size 1.75 1.75)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "816c56bc-7e00-431a-a07e-2dae89b7b285")
+	)
+	(pad "5" thru_hole rect
+		(at 7 0)
+		(size 1.75 1.75)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "38c4e252-a913-47fd-8692-9b048ee6af4b")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/Lyra.3dshapes/J_232.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

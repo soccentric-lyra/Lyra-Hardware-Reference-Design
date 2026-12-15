@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60.0mm" height="34.0mm" viewBox="0 0 60.0 34.0">
+<rect x="0.2" y="0.2" width="59.6" height="33.6" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="1.5" y="4" font-family="sans-serif" font-size="2.2" font-weight="bold">Lyra rev-A rating</text>
+<text x="1.5" y="8.0" font-family="sans-serif" font-size="1.5">Lyra rev-A  Industrial I/O Controller</text>
+<text x="1.5" y="12.2" font-family="sans-serif" font-size="1.5">24 V DC 0.6 A (0.8 A at 18 V) logic</text>
+<text x="1.5" y="16.4" font-family="sans-serif" font-size="1.5">24 V DC 4.2 A I/O field supply</text>
+<text x="1.5" y="20.6" font-family="sans-serif" font-size="1.5">SELV/PELV only; relay contacts <= 30 V 2 A</text>
+<text x="1.5" y="24.8" font-family="sans-serif" font-size="1.5">-25...+50 C ambient; full rated load to +40 C;</text>
+<text x="1.5" y="29.0" font-family="sans-serif" font-size="1.5">+40...+50 C: total DO and relay current</text>
+<text x="1.5" y="33.2" font-family="sans-serif" font-size="1.5">derated linearly to 50 % at +50 C</text>
+<text x="1.5" y="37.400000000000006" font-family="sans-serif" font-size="1.5">RS-232 NOT ISOLATED: local equipment on</text>
+<text x="1.5" y="41.6" font-family="sans-serif" font-size="1.5">the same earth only. IP20. CE UKCA WEEE.</text>
+<text x="1.5" y="45.800000000000004" font-family="sans-serif" font-size="1.5">Vertical on horizontal TS35 rail, >=30 mm free above/below</text>
+<text x="1.5" y="50.0" font-family="sans-serif" font-size="1.5">Serial / MAC QR:  __________________</text>
+</svg>

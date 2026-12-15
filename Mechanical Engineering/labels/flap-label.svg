@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="45.0mm" height="16.0mm" viewBox="0 0 45.0 16.0">
+<rect x="0.2" y="0.2" width="44.6" height="15.6" fill="white" stroke="black" stroke-width="0.2"/>
+<text x="1.5" y="4" font-family="sans-serif" font-size="2.2" font-weight="bold">Service flap</text>
+<text x="1.5" y="8.0" font-family="sans-serif" font-size="1.5">TERM 1 CAN1   2 CAN2   3 RS485-1   4 RS485-2</text>
+<text x="1.5" y="12.2" font-family="sans-serif" font-size="1.5">BOOT0   RST   SD   SWD</text>
+<text x="1.5" y="16.4" font-family="sans-serif" font-size="1.5">RS-232 NOT ISOLATED</text>
+</svg>

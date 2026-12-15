@@ -1,0 +1,227 @@
+# soccentric-lyra — EE/ME interface contract (single source of truth for geometry)
+# Product: Lyra rev-A industrial I/O controller (STM32F767ZIT6 chip-down), DIN-rail module.
+# Units mm. Origin = PCB lower-left corner. ALL z values are measured from the PCB BOTTOM face (Z = 0), one datum.
+# The ME frame adds enclosure_reference.pcb_bottom_z_in_enclosure (housing z = pcb_z + z).
+# The PCB stands PARALLEL to the DIN back plane: +X along the DIN rail, +Y up (top edge = Y 100),
+# +Z toward the FRONT cover (user side). Field terminals are ANGLED (horizontal-entry) headers, facing +Y (top edge)
+# or -Y (bottom edge), in two tiers per edge; Ethernet/USB/LEDs/flap items face the FRONT (+Z).
+# Schema 2 (review 2026-12-08): every placed item has a size and a height; keep-outs list members/straddle/excluded;
+# internal_parts, tolerance chain, enclosure envelope and thermal numbers live here (ME reads them, never retypes).
+# Every ref is listed explicitly (no ranges). The YAML covers the contract-critical subset; check_placement.py reports the uncovered count.
+schema_version: 2
+product: Lyra
+revision: A
+board:
+  width: 152.0                # X  (housing 9 DIN modules = 157.5 mm)
+  height: 100.0               # Y
+  thickness: 1.6
+  thickness_tol: 0.16
+  layers: 6
+  corner_radius: 1.5
+  side_keepout: {width: 2.5, rule: "parts and outer-layer copper >= 2.5 mm from the X edges (guide ribs); inner planes >= 1.0 mm; no exception needed (H1/H2 are at x 8 / 144)"}
+  edge_rules: {y_edges: "outer copper >= 0.5 mm from the Y edges, planes >= 1.0 mm, except terminal pads by footprint"}
+  component_height_max_top: 20.0       # 24.4 to the cover inner face minus 4.4 air; bay zone: see service_bay
+  component_height_max_bottom: 2.5
+  min_web: 1.5                         # minimum moulded material between two openings after clearance
+mounting_holes:
+  # Screwed into 3 base bosses with moulded-in M3 brass inserts (ME D rule); screws M3x6 ISO 14580 A2 Torx T10. H1/H2 plated net FE, H3 plated net GND (mechanical only).
+  - {ref: H1, x: 8.0,   y: 44.0, drill: 3.2, pad: 6.0, net: FE,  keepout_radius: 4.5, screw: "M3x6 ISO 14580 A2 T10 into moulded-in M3 insert; FE spring contact to DIN clip"}
+  - {ref: H2, x: 144.0, y: 42.0, drill: 3.2, pad: 6.0, net: FE,  keepout_radius: 4.5, screw: "M3x6 ISO 14580 A2 T10 into moulded-in M3 insert"}
+  - {ref: H3, x: 75.0,  y: 45.0, drill: 3.2, pad: 6.0, net: GND, keepout_radius: 4.5, screw: "M3x6 ISO 14580 A2 T10 into moulded-in M3 insert; mechanical only (no star point)"}
+enclosure_reference:
+  concept: "moulded PC/ABS (UL 94 V-0) DIN-rail housing: BASE (back wall with DIN latch + FE spring, side walls with guide ribs and PCB slots, top/bottom walls with rear-tier terminal windows) + FRONT COVER (front-tier windows in the skirts, light-pipe arrays, RJ45/USB openings, service bay with a hinged flap)"
+  pcb_bottom_z_in_enclosure: 6.0        # above the inner face of the back wall
+  inner_front_z_from_pcb_bottom: 26.0   # inner face of the front cover above PCB bottom
+  parting_z_from_pcb_bottom: 9.0        # base/cover parting line (z of the base top and cover skirt bottom)
+  wall_t: 2.0
+  back_t: 2.5
+  front_t: 2.5
+  din_rail: "TS35 EN 60715, latch at housing bottom, rail centre line at Y = 50 (board frame)"
+  housing_outer_x: [-2.75, 154.75]      # 9 DIN modules = 157.5 mm
+  housing_outer_y: [-3.0, 103.0]
+  end_clearance_y: 1.0                  # inner faces at Y -1.0 / 101.0; the 3 screws locate the board, there is no Y stop
+  open_gap_moulded: 0.5                 # per side, moulded parts (ME D); the ONLY opening clearance constant used by the ME
+  guide:
+    rib_face_x: [1.0, 151.0]            # inner faces of the guide ribs (ribs span the wall inner face to here)
+    slot_bottom_x: [-0.25, 152.25]
+    slot_depth: 1.25
+    slot_w: 1.9                         # board 1.6 +/- 0.16
+    nominal_engagement: 1.0
+    nominal_x_play_total: 0.5           # slot-bottom span 152.5 - board 152.0
+    tolerance_chain: {board_width: "152.0 +/-0.15", slot_span: "152.5 +0.10/0", position: "+/-0.10 per side", min_play: 0.15, max_play: 0.95, min_engagement_per_side: 0.52, note: "slots guide insertion, the 3 screws locate; engagement stays >= 0.5 at worst case"}
+  service_bay: {x1: 134.0, x2: 154.75, y1: 6.0, y2: 70.0, inner_front_z_from_pcb_bottom: 12.0, floor_t: 2.5, note: "recessed zone of the front cover; top-side parts in x 134-152 must be <= 9.4 mm above the PCB top (checked); USB-C plugs pass through the floor, the lower part y 6-37 has NO floor: it is the opening closed by the hinged flap"}
+  flap: {x1: 134.0, x2: 154.75, y1: 6.0, y2: 37.0, hinge_y: 37.0, material: "smoke PC V-0", note: "the flap IS the removable floor of the lower bay; with it open SD, DIP, RST, BOOT0 and the Tag-Connect pads are reachable by finger/probe from above"}
+  fe_contact: "stainless spring in the back wall touches the bottom annular pad of H1 and the DIN rail"
+  envelope: {x_min: -2.75, x_max: 154.75, y_min: -3.0, y_max: 103.0, z_min: 0.0, z_max: 37.0, size: "157.5 x 106.0 x 37.0 (X x Y x Z, no plugs)"}
+  vents:   # slot sizes in mm; all <= 2.0 wide (IP20)
+    inlet_back_wall: {slot_w: 2.0, slot_l: 10.0, y_band: [4.0, 14.0], x_positions: [6,10,14,18,22,26,30,92,96,100,104,108,112,116,120,124,128], area_mm2: 340}
+    outlet_cover_top_skirt: {slot_w: 2.0, slot_l: 12.0, x_positions: [69,73,137,141,145,149], area_mm2: 144}
+    outlet_base_top_wall: {slot_w: 2.0, slot_l: 6.0, x_positions: [71,75,144,148], area_mm2: 48}
+    outlet_back_wall_high: {slot_w: 2.0, slot_l: 10.0, y_band: [86.0, 98.0], x_range: [30.0, 130.0], pitch: 4.0, count: 26, area_mm2: 520}
+    forbidden: "none in the bottom wall (power stage x 2.5-75; allowed x 90-130 is occupied by terminals); none within 6 mm in X of J_RLY1, J_RLY2, J_CAN, J_485 bodies in the top/bottom walls"
+    total_inlet_mm2: 340
+    total_outlet_mm2: 712
+  labels: {front_recess: [60.0, 15.0], side_label: {w_along_y: 60.0, h_along_z: 34.0, margin: 1.5, note: "side wall face is 106 x 37"}}
+  rating: "-25...+50 °C ambient; full rated load to +40 °C; +40...+50 °C: total DO current and relay current derated linearly to 50 % at +50 °C; vertical on a horizontal rail, >= 30 mm free space above and below"
+
+terminals:
+  # Angled (horizontal-entry) Phoenix COMBICON headers: MC = angled, MCV = vertical (V = vertical), MSTBA = angled, MSTBVA = vertical. The plug mates parallel to the
+  # board along facing (+Y top edge, -Y bottom edge). x_start = centre of pin 1. footprint_y = pad/body shadow on the board;
+  # the front tier is a raised angled header (pin row 7.0 mm inboard of the rear tier, pin centre z_center); its body is above
+  # parting_z so the rear-tier body passes under it. body_ext = body overhang beyond the end pins (X). height = top of body above PCB top.
+  # Preferred front-tier part: double-level angled DMC family is NOT used (levels cannot carry different pin counts); the raised header is chosen at phase 2 (EE 5.1 J_TERM rows).
+  top:   # Y = 100, facing +Y
+    - {ref: "J_DI", tier: "rear", facing: "+Y", x_start: 80.0, pitch: 3.5, z_center: 4.5, pin_y: 96.5, footprint_y: [91.5, 100.0], body_ext: 2.5, height: 8.0, domain: "field", pins: ["DI1", "DI2", "DI3", "DI4", "DI5", "DI6", "DI7", "DI8", "COM_A", "DI9", "DI10", "DI11", "DI12", "DI13", "DI14", "DI15", "DI16", "COM_B"], mpn: "Phoenix Contact MC 1,5/18-G-3,5 (angled) ⚠", label: "DI 1-16 (24 V, IEC 61131-2 Type 3)"}
+    - {ref: "J_DO", tier: "front", facing: "+Y", x_start: 80.0, pitch: 3.5, z_center: 13.0, pin_y: 89.5, footprint_y: [87.5, 91.5], body_ext: 2.5, height: 17.0, domain: "field", pins: ["DO1", "DO2", "DO3", "DO4", "DO5", "DO6", "DO7", "DO8", "0V_IO", "0V_IO"], mpn: "raised angled 3.5 mm header, 10 pos ⚠ (EE 5.1)", label: "DO 1-8 (24 V 0.5 A high-side)"}
+    - {ref: "J_PIO", tier: "front", facing: "+Y", x_start: 120.0, pitch: 3.5, z_center: 13.0, pin_y: 89.5, footprint_y: [87.5, 91.5], body_ext: 2.5, height: 17.0, domain: "field", pins: ["24V_IO", "24V_IO", "0V_IO", "0V_IO"], mpn: "raised angled 3.5 mm header, 4 pos ⚠ (EE 5.1)", label: "24 V I/O SUPPLY (DO)"}
+    - {ref: "J_RLY1", tier: "rear", facing: "+Y", x_start: 6.0, pitch: 3.5, z_center: 4.5, pin_y: 96.5, footprint_y: [91.5, 100.0], body_ext: 2.5, height: 8.0, domain: "relay", pins: ["K1_NO", "K1_COM", "K1_NC", "K2_NO", "K2_COM", "K2_NC"], mpn: "Phoenix Contact MC 1,5/6-G-3,5 (angled) ⚠", label: "RELAY 1-2 (SELV ≤ 30 V, 2 A)"}
+    - {ref: "J_RLY2", tier: "front", facing: "+Y", x_start: 6.0, pitch: 3.5, z_center: 13.0, pin_y: 89.5, footprint_y: [87.5, 91.5], body_ext: 2.5, height: 17.0, domain: "relay", pins: ["K3_NO", "K3_COM", "K3_NC", "K4_NO", "K4_COM", "K4_NC"], mpn: "raised angled 3.5 mm header, 6 pos ⚠ (EE 5.1)", label: "RELAY 3-4 (SELV ≤ 30 V, 2 A)"}
+    - {ref: "J_AI", tier: "rear", facing: "+Y", x_start: 31.0, pitch: 3.5, z_center: 4.5, pin_y: 96.5, footprint_y: [91.5, 100.0], body_ext: 2.5, height: 8.0, domain: "analog", pins: ["AI1+", "AI1-", "AI2+", "AI2-", "LOOP24", "AI3+", "AI3-", "AI4+", "AI4-", "LOOP24", "AGND"], mpn: "Phoenix Contact MC 1,5/11-G-3,5 (angled) ⚠", label: "AI 1-4 (0-10 V / 4-20 mA, loop supply)"}
+    - {ref: "J_AO", tier: "front", facing: "+Y", x_start: 31.0, pitch: 3.5, z_center: 13.0, pin_y: 89.5, footprint_y: [87.5, 91.5], body_ext: 2.5, height: 17.0, domain: "analog", pins: ["AO1", "AGND", "AO2", "AGND"], mpn: "raised angled 3.5 mm header, 4 pos ⚠ (EE 5.1)", label: "AO 1-2 (0-10 V / 4-20 mA)"}
+    - {ref: "J_232", tier: "front", facing: "+Y", x_start: 50.0, pitch: 3.5, z_center: 13.0, pin_y: 89.5, footprint_y: [87.5, 91.5], body_ext: 2.5, height: 17.0, domain: "logic", pins: ["RS232_TX", "RS232_RX", "RS232_RTS", "RS232_CTS", "GND"], mpn: "raised angled 3.5 mm header, 5 pos ⚠ (EE 5.1)", label: "RS-232 (not isolated: local equipment only)"}
+  bottom:  # Y = 0, facing -Y
+    - {ref: "J_PWR", tier: "rear", facing: "-Y", x_start: 8.0, pitch: 5.08, z_center: 5.0, pin_y: 3.5, footprint_y: [0.0, 8.5], body_ext: 3.5, height: 12.0, domain: "logic", pins: ["24V", "24V", "0V", "0V", "FE"], mpn: "Phoenix Contact MSTBA 2,5/5-G-5,08 (angled) + MSTB 2,5/5-ST-5,08 plug ⚠", label: "24 V DC LOGIC SUPPLY"}
+    - {ref: "J_CAN", tier: "rear", facing: "-Y", x_start: 38.0, pitch: 3.5, z_center: 4.5, pin_y: 3.5, footprint_y: [0.0, 8.5], body_ext: 2.5, height: 8.0, domain: "iso", pins: ["CAN1_H", "CAN1_L", "GND_ISO1", "CAN2_H", "CAN2_L", "GND_ISO2"], mpn: "Phoenix Contact MC 1,5/6-G-3,5 (angled) ⚠", label: "CAN 1-2 (isolated)"}
+    - {ref: "J_485", tier: "rear", facing: "-Y", x_start: 64.0, pitch: 3.5, z_center: 4.5, pin_y: 3.5, footprint_y: [0.0, 8.5], body_ext: 2.5, height: 8.0, domain: "iso", pins: ["RS485_1A", "RS485_1B", "GND_ISO3", "RS485_2A", "RS485_2B", "GND_ISO4"], mpn: "Phoenix Contact MC 1,5/6-G-3,5 (angled) ⚠", label: "RS-485 1-2 (isolated)"}
+    - {ref: "J_ENC", tier: "rear", facing: "-Y", x_start: 94.0, pitch: 3.5, z_center: 4.5, pin_y: 3.5, footprint_y: [0.0, 8.5], body_ext: 2.5, height: 8.0, domain: "logic", pins: ["ENC1_A+", "ENC1_A-", "ENC1_B+", "ENC1_B-", "ENC1_Z+", "ENC1_Z-", "5V_ENC", "GND", "ENC2_A+", "ENC2_A-", "ENC2_B+", "ENC2_B-", "ENC2_Z+", "ENC2_Z-", "5V_ENC", "GND"], mpn: "Phoenix Contact MC 1,5/16-G-3,5 (angled) ⚠", label: "ENC 1-2 (RS-422)"}
+    - {ref: "J_TMP", tier: "front", facing: "-Y", x_start: 93.0, pitch: 3.5, z_center: 13.0, pin_y: 10.5, footprint_y: [8.5, 12.5], body_ext: 2.5, height: 17.0, domain: "analog", pins: ["RTD1_F+", "RTD1_S+", "RTD1_S-", "RTD1_F-", "RTD2_F+", "RTD2_S+", "RTD2_S-", "RTD2_F-", "TC1+", "TC1-", "TC2+", "TC2-"], mpn: "raised angled 3.5 mm header, 12 pos ⚠ (EE 5.1)", label: "RTD 1-2 (Pt100/Pt1000) / TC 1-2"}
+front_items:
+  # On the board TOP face. x, y = centre; size = [X, Y] footprint; height above the PCB top. cutout_* = opening in the cover (or flap). rule: body = body + open_gap_moulded per side;
+  # plug_overmould = plug overmould envelope + open_gap_moulded per side; flap = no cover opening, reached through the flap.
+  - {ref: "J_ETH", desc: "10/100 Ethernet (LAN8742Ai, IEEE 1588), vertical top-entry RJ45 with integrated magnetics + LEDs", mpn: "one orderable Würth WE-RJ45 LAN 10/100 vertical top-entry magjack, chosen at phase 2 with its panel drawing ⚠ (same PN for J_ETH, J_ECAT1, J_ECAT2)", x: 124.0, y: 59.0, size: [16.0, 16.0], height: 16.5, body_panel: [16.0, 13.5], cutout_w: 17.0, cutout_h: 14.5, rule: "body", label: "ETH"}
+  - {ref: "J_ECAT1", desc: "EtherCAT IN (LAN9252 port 0), same jack as J_ETH (FULL)", mpn: "one orderable Würth WE-RJ45 LAN 10/100 vertical top-entry magjack, chosen at phase 2 with its panel drawing ⚠ (same PN for J_ETH, J_ECAT1, J_ECAT2)", x: 124.0, y: 42.0, size: [16.0, 16.0], height: 16.5, body_panel: [16.0, 13.5], cutout_w: 17.0, cutout_h: 14.5, rule: "body", label: "ECAT IN", variant: "FULL"}
+  - {ref: "J_ECAT2", desc: "EtherCAT OUT (LAN9252 port 1), same jack as J_ETH (FULL)", mpn: "one orderable Würth WE-RJ45 LAN 10/100 vertical top-entry magjack, chosen at phase 2 with its panel drawing ⚠ (same PN for J_ETH, J_ECAT1, J_ECAT2)", x: 124.0, y: 25.0, size: [16.0, 16.0], height: 16.5, body_panel: [16.0, 13.5], cutout_w: 17.0, cutout_h: 14.5, rule: "body", label: "ECAT OUT", variant: "FULL"}
+  - {ref: "J_SVC", desc: "Service USB-C (vertical): FT4232H (HWLINK USART3, debug USART6, SWD, control GPIO); NOT isolated", mpn: "Würth 632723300011 ⚠ (vertical USB-C 2.0 receptacle) or GCT vertical equivalent", x: 143.0, y: 63.0, size: [10.0, 5.0], height: 7.5, receptacle_bezel: [8.94, 3.26], plug_overmould: [12.35, 6.5], cutout_w: 13.35, cutout_h: 7.5, rule: "plug_overmould", receptacle_below_floor: 2.9, label: "SERVICE"}
+  - {ref: "J_USB", desc: "User USB-C (vertical), STM32 OTG FS: device (DFU, optional CDC) or host (OTG adapter); PG6 VBUS switch, PG7 overcurrent", mpn: "same part as J_SVC ⚠", x: 143.0, y: 49.5, size: [10.0, 5.0], height: 7.5, receptacle_bezel: [8.94, 3.26], plug_overmould: [12.35, 6.5], cutout_w: 13.35, cutout_h: 7.5, rule: "plug_overmould", receptacle_below_floor: 2.9, label: "USB"}
+  - {ref: "J_SD", desc: "microSD push-push (SPI4 mode, logging), card mouth facing -Y, under the flap", mpn: "Molex 104031-0811 ⚠", x: 142.0, y: 29.5, size: [14.0, 15.0], height: 1.9, card: [11.0, 1.0, 15.0], mouth: "-Y", access: "flap", rule: "flap", cutout_w: 18.75, cutout_h: 31.0, label: "SD"}
+  - {ref: "SW_CFG", desc: "4-pos DIP: CAN1 term, CAN2 term, RS485-1 term+bias, RS485-2 term+bias; top-actuated, under the flap", mpn: "C&K TDA04H0SB1 ⚠", x: 139.5, y: 12.0, size: [10.9, 6.5], height: 2.5, access: "flap", rule: "flap", label: "TERM"}
+  - {ref: "SW_BOOT0", desc: "BOOT0 slide switch (system memory boot), under the flap", mpn: "C&K JS102011SAQN ⚠", x: 147.5, y: 13.0, size: [3.7, 8.6], height: 2.5, access: "flap", rule: "flap", label: "BOOT0"}
+  - {ref: "SW_RST", desc: "Reset (NRST) tact switch, under the flap (operated with a fingertip or pen)", mpn: "C&K KMR231NG LFS ⚠", x: 146.5, y: 19.5, size: [4.2, 2.8], height: 2.5, access: "flap", rule: "flap", label: "RST"}
+  - {ref: "J_TC", desc: "Tag-Connect TC2030-CTX-NL SWD pads (fitted), under the flap; plug envelope 12 x 6", mpn: "pads only (TC2030-CTX-NL cable)", x: 139.5, y: 19.0, size: [8.0, 4.0], height: 0.0, plug: [12.0, 6.0], access: "flap", rule: "flap", label: "SWD"}
+  - {ref: "SW_B1", desc: "User/BOOT button B1 (PC13): held at reset = bootloader update mode; plunger through the main face", mpn: "C&K KMR231NG LFS ⚠ (top-actuated, 2.5 mm)", x: 110.0, y: 20.0, size: [4.2, 2.8], height: 2.5, access: "plunger", rule: "plunger", plunger_guide_d: 4.2, label: "B1"}
+leds:
+  light_pipe_axis: "+Z"
+  # Positions are the LED centres on the PCB top. domain: field = driven from the 24V_IO side (no logic copper crosses the barrier), logic = PCA9955B / GPIO.
+  items:
+    - {ref: "LED_PWR", x: 110.0, y: 64.0, side: "top", color: "green", domain: "logic", pipe_d: 2.0, array: "ST", function: "3V3 present"}
+    - {ref: "LED1", x: 110.0, y: 60.0, side: "top", color: "green", domain: "logic", pipe_d: 2.0, array: "ST", function: "LD1 (PB0, firmware)"}
+    - {ref: "LED2", x: 110.0, y: 56.0, side: "top", color: "blue", domain: "logic", pipe_d: 2.0, array: "ST", function: "LD2 (PB7, firmware)"}
+    - {ref: "LED3", x: 110.0, y: 52.0, side: "top", color: "red", domain: "logic", pipe_d: 2.0, array: "ST", function: "LD3 (PB14, firmware health/fault)"}
+    - {ref: "LED_IOPWR", x: 145.0, y: 84.0, side: "top", color: "green", domain: "field", pipe_d: 2.0, array: "ST", function: "24V_IO present"}
+    - {ref: "LED_DI1", x: 80.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI1 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI2", x: 83.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI2 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI3", x: 87.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI3 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI4", x: 90.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI4 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI5", x: 94.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI5 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI6", x: 97.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI6 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI7", x: 101.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI7 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI8", x: 104.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI8 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI9", x: 111.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI9 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI10", x: 115.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI10 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI11", x: 118.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI11 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI12", x: 122.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI12 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI13", x: 125.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI13 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI14", x: 129.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI14 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI15", x: 132.5, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI15 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DI16", x: 136.0, y: 85.0, side: "top", color: "green", domain: "field", pipe_d: 1.6, array: "DI", function: "DI16 state (MAX22190 LED output, field side)"}
+    - {ref: "LED_DO1", x: 80.0, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO1 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO2", x: 83.5, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO2 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO3", x: 87.0, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO3 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO4", x: 90.5, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO4 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO5", x: 94.0, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO5 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO6", x: 97.5, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO6 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO7", x: 101.0, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO7 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_DO8", x: 104.5, y: 81.5, side: "top", color: "amber", domain: "field", pipe_d: 1.6, array: "DI", function: "DO8 state (from the DO output through 22 kOhm)"}
+    - {ref: "LED_K1", x: 7.0, y: 49.0, side: "top", color: "amber", domain: "logic", pipe_d: 1.6, array: "ST", function: "relay K1 energised (PCA9955B)"}
+    - {ref: "LED_K2", x: 12.0, y: 49.0, side: "top", color: "amber", domain: "logic", pipe_d: 1.6, array: "ST", function: "relay K2 energised (PCA9955B)"}
+    - {ref: "LED_K3", x: 17.0, y: 49.0, side: "top", color: "amber", domain: "logic", pipe_d: 1.6, array: "ST", function: "relay K3 energised (PCA9955B)"}
+    - {ref: "LED_K4", x: 22.0, y: 49.0, side: "top", color: "amber", domain: "logic", pipe_d: 1.6, array: "ST", function: "relay K4 energised (PCA9955B)"}
+    - {ref: "LED_CAN1", x: 41.5, y: 29.0, side: "top", color: "green", domain: "logic", pipe_d: 1.6, array: "COM", function: "CAN1 traffic"}
+    - {ref: "LED_CAN2", x: 52.0, y: 29.0, side: "top", color: "green", domain: "logic", pipe_d: 1.6, array: "COM", function: "CAN2 traffic"}
+    - {ref: "LED_485_1", x: 67.5, y: 29.0, side: "top", color: "green", domain: "logic", pipe_d: 1.6, array: "COM", function: "RS-485 1 traffic"}
+    - {ref: "LED_485_2", x: 78.0, y: 29.0, side: "top", color: "green", domain: "logic", pipe_d: 1.6, array: "COM", function: "RS-485 2 traffic"}
+light_pipe:
+  parts: [{ref: LightPipeArray_DI, leds: "LED_DI1..LED_DO8 (24 pipes, two rows y 85.0 / 81.5, 3.5 pitch, aligned with J_DI/J_DO)", d: 1.6}, {ref: LightPipeArray_ST, leds: "LED_PWR, LED1, LED2, LED3, LED_IOPWR (d 2.0) and LED_K1..K4 (d 1.6, 5.0 pitch)"}, {ref: LightPipeArray_COM, leds: "LED_CAN1, LED_CAN2, LED_485_1, LED_485_2 (d 1.6)"}]
+  diameter_status_leds: 2.0
+  diameter_channel_leds: 1.6        # applies to LED_DI/LED_DO (3.5 mm pitch), LED_K (5.0 pitch) and the comms LEDs
+  led_package: "0603 top-view; three moulded clear PC arrays with black separators"
+  length_note: "LED top at z 2.2 (PCB top 1.6 + 0.6), entry face 0.2 above it (z 2.4), exit flush with the outer front face at z 28.5 (inner 26.0 + front_t 2.5): pipe length 26.1 mm; flux budget in ME 6"
+  led_current_ma: {logic: 5.0, field_di: "per MAX22190 LED output ⚠", field_do: 1.1}
+
+internal_parts:   # size = [X, Y] body incl. leads/pads; height above its board face; rot only labels the package axis
+  - {ref: "U_MCU", desc: "STM32F767ZIT6 LQFP-144", mpn: "ST STM32F767ZIT6", x: 92.0, y: 50.0, size: [22.0, 22.0], height: 1.6, rot: 0, side: "top"}
+  - {ref: "U_EMMC", desc: "eMMC 4 GB industrial, BGA-153, SDMMC1 4-bit", mpn: "Kioxia THGBMNG5D1LBAIL ⚠", x: 92.0, y: 50.0, size: [11.5, 13.0], height: 1.2, rot: 0, side: "bottom"}
+  - {ref: "U_NOR", desc: "QSPI NOR 16 MB SOIC-8 208 mil", mpn: "Winbond W25Q128JVSIQ", x: 92.0, y: 36.0, size: [5.3, 8.0], height: 2.2, rot: 0, side: "bottom"}
+  - {ref: "U_PHY", desc: "LAN8742Ai-CZ-TR QFN-24 (industrial grade)", mpn: "Microchip LAN8742Ai-CZ-TR", x: 109.5, y: 44.0, size: [4.0, 4.0], height: 0.9, rot: 0, side: "top"}
+  - {ref: "U_ECAT", desc: "LAN9252TI/ML QFN-64 (FULL)", mpn: "Microchip LAN9252TI/ML", x: 109.0, y: 31.0, size: [9.0, 9.0], height: 0.9, rot: 0, side: "top", variant: "FULL"}
+  - {ref: "U_FT", desc: "FT4232HQ (cable-powered +3V3_SVC)", mpn: "FTDI FT4232HQ", x: 110.5, y: 58.0, size: [9.0, 9.0], height: 0.9, rot: 0, side: "bottom"}
+  - {ref: "U_SVCLS1", desc: "Ioff level shifter, USART3/USART6 lines to the FT", mpn: "TI SN74AXC4T774PWR ⚠", x: 110.0, y: 48.0, size: [5.0, 6.4], height: 1.2, rot: 0, side: "bottom"}
+  - {ref: "U_SVCLS2", desc: "Ioff level shifter, SWD/SWO lines to the FT", mpn: "TI SN74AXC4T774PWR ⚠", x: 110.0, y: 40.0, size: [5.0, 6.4], height: 1.2, rot: 0, side: "bottom"}
+  - {ref: "BT1", desc: "CR2032 holder (VBAT via BAT54C)", mpn: "Keystone 3034 ⚠", x: 17.0, y: 31.5, size: [20.3, 15.2], height: 5.9, rot: 0, side: "top"}
+  - {ref: "U_PROT", desc: "eFuse 24 V logic, OVP 33 V, ILIM 1.0 A", mpn: "TI TPS26600PWPR ⚠", x: 16.0, y: 18.5, size: [5.0, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "D_TVS1", desc: "TVS 24 V logic (24V-0V)", mpn: "Littelfuse SMBJ33A", x: 6.0, y: 18.5, size: [5.4, 3.6], height: 2.3, rot: 0, side: "top"}
+  - {ref: "D_TVS2", desc: "TVS 24V_IO (24V_IO-0V_IO)", mpn: "Littelfuse SMBJ33A", x: 24.0, y: 18.5, size: [5.4, 3.6], height: 2.3, rot: 0, side: "top"}
+  - {ref: "C_HOLD1", desc: "hold-up 470 uF 35 V", mpn: "Panasonic EEH-ZA1V471P ⚠", x: 37.0, y: 35.0, size: [10.3, 10.3], height: 10.2, rot: 0, side: "top"}
+  - {ref: "C_HOLD2", desc: "hold-up 470 uF 35 V", mpn: "Panasonic EEH-ZA1V471P ⚠", x: 49.0, y: 35.0, size: [10.3, 10.3], height: 10.2, rot: 0, side: "top"}
+  - {ref: "C_HOLD3", desc: "hold-up 470 uF 35 V", mpn: "Panasonic EEH-ZA1V471P ⚠", x: 37.0, y: 46.0, size: [10.3, 10.3], height: 10.2, rot: 0, side: "top"}
+  - {ref: "C_HOLD4", desc: "hold-up 470 uF 35 V", mpn: "Panasonic EEH-ZA1V471P ⚠", x: 49.0, y: 46.0, size: [10.3, 10.3], height: 10.2, rot: 0, side: "top"}
+  - {ref: "U_5V", desc: "Buck 5 V 3 A (36 V)", mpn: "TI LMR33630ADDAR ⚠", x: 62.0, y: 36.0, size: [5.0, 6.0], height: 1.7, rot: 0, side: "top"}
+  - {ref: "L_5V", desc: "5 V buck inductor", mpn: "Coilcraft XAL6060-472ME ⚠", x: 70.0, y: 36.0, size: [6.6, 6.6], height: 6.1, rot: 0, side: "top"}
+  - {ref: "U_3V3", desc: "Buck 3.3 V 3 A from +5V", mpn: "TI TPS62826DMQR ⚠", x: 62.0, y: 45.0, size: [2.0, 1.5], height: 0.6, rot: 0, side: "top"}
+  - {ref: "L_3V3", desc: "3.3 V buck inductor", mpn: "Coilcraft XFL3012 class ⚠", x: 66.0, y: 45.0, size: [2.5, 2.0], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_3V3A", desc: "LDO 3.3 V analog, fed from +5V", mpn: "TI TPS7A2033PDBVR", x: 77.0, y: 56.0, size: [3.0, 3.0], height: 1.1, rot: 0, side: "top"}
+  - {ref: "U_REF", desc: "3.000 V reference (VREF+)", mpn: "TI REF3030AIDBZR", x: 77.0, y: 60.5, size: [3.0, 3.0], height: 1.1, rot: 0, side: "top"}
+  - {ref: "U_ISOF1", desc: "ISO7741DWR (3 fwd / 1 rev), straddles y = 68", mpn: "TI ISO7741DWR", x: 78.0, y: 68.0, size: [10.3, 10.3], height: 2.65, rot: 0, side: "top", straddle: true}
+  - {ref: "U_ISOF2", desc: "ISO7742DWR (2 fwd / 2 rev), straddles y = 68", mpn: "TI ISO7742DWR", x: 90.0, y: 68.0, size: [10.3, 10.3], height: 2.65, rot: 0, side: "top"}
+  - {ref: "U_ISOF3", desc: "ISO7710FDR (1 fwd, default low) = DO_EN, straddles y = 68", mpn: "TI ISO7710FDR ⚠", x: 101.0, y: 68.0, size: [5.0, 6.0], height: 1.75, rot: 0, side: "top"}
+  - {ref: "U_DI1", desc: "MAX22190 DI 1-8", mpn: "ADI MAX22190ATJ+", x: 86.0, y: 76.0, size: [5.0, 5.0], height: 0.8, rot: 0, side: "top"}
+  - {ref: "U_DI2", desc: "MAX22190 DI 9-16", mpn: "ADI MAX22190ATJ+", x: 96.0, y: 76.0, size: [5.0, 5.0], height: 0.8, rot: 0, side: "top"}
+  - {ref: "U_DO", desc: "MAX14912 octal high-side", mpn: "ADI MAX14912AFM+", x: 108.0, y: 75.5, size: [7.0, 7.0], height: 0.8, rot: 0, side: "top"}
+  - {ref: "U_ISOPWR", desc: "field 3.3 V buck", mpn: "TI LM5017MRE/NOPB ⚠", x: 120.0, y: 75.0, size: [5.0, 6.0], height: 1.7, rot: 0, side: "top"}
+  - {ref: "F_IO", desc: "24V_IO fuse 6 A", mpn: "Littelfuse 0456006.ER ⚠", x: 130.0, y: 75.0, size: [6.1, 2.7], height: 2.7, rot: 0, side: "top"}
+  - {ref: "K1", desc: "relay K1 (TQ2SA SMD, 2 A)", mpn: "Panasonic TQ2SA-5V ⚠", x: 9.0, y: 60.5, size: [9.0, 14.0], height: 5.0, rot: 0, side: "top"}
+  - {ref: "K2", desc: "relay K2 (TQ2SA SMD, 2 A)", mpn: "Panasonic TQ2SA-5V ⚠", x: 20.0, y: 60.5, size: [9.0, 14.0], height: 5.0, rot: 0, side: "top"}
+  - {ref: "K3", desc: "relay K3 (TQ2SA SMD, 2 A)", mpn: "Panasonic TQ2SA-5V ⚠", x: 9.0, y: 77.0, size: [9.0, 14.0], height: 5.0, rot: 0, side: "top"}
+  - {ref: "K4", desc: "relay K4 (TQ2SA SMD, 2 A)", mpn: "Panasonic TQ2SA-5V ⚠", x: 20.0, y: 77.0, size: [9.0, 14.0], height: 5.0, rot: 0, side: "top"}
+  - {ref: "U_RLYDRV", desc: "ULQ2003A relay driver", mpn: "TI ULQ2003ATDRQ1", x: 19.0, y: 48.0, size: [10.0, 6.0], height: 1.75, rot: 0, side: "bottom"}
+  - {ref: "U_232", desc: "TRS3232E (charge pump: kept outside the analog zone)", mpn: "TI TRS3232EIPWR", x: 30.0, y: 48.0, size: [5.0, 6.4], height: 1.2, rot: 0, side: "bottom"}
+  - {ref: "U_LED", desc: "PCA9955B LED driver", mpn: "NXP PCA9955BTW ⚠", x: 40.0, y: 60.0, size: [5.0, 9.7], height: 1.1, rot: 0, side: "bottom"}
+  - {ref: "U_EXP", desc: "TCA6416A expander", mpn: "TI TCA6416ARTWR", x: 50.0, y: 60.0, size: [4.0, 4.0], height: 0.8, rot: 0, side: "bottom"}
+  - {ref: "U_AO1", desc: "DAC8760 #1", mpn: "TI DAC8760IPWPR", x: 36.0, y: 72.0, size: [7.8, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_AO2", desc: "DAC8760 #2", mpn: "TI DAC8760IPWPR", x: 48.0, y: 72.0, size: [7.8, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_AIBUF", desc: "OPA4197 AI buffers", mpn: "TI OPA4197IPWR", x: 60.0, y: 70.0, size: [5.0, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_LOOP", desc: "AI loop-supply eFuse (ILIM 0.1 A)", mpn: "TI TPS26600PWPR ⚠", x: 40.0, y: 60.0, size: [5.0, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_RTD1", desc: "MAX31865 #1", mpn: "ADI MAX31865ATP+", x: 91.0, y: 22.0, size: [5.0, 5.0], height: 0.8, rot: 0, side: "top"}
+  - {ref: "U_RTD2", desc: "MAX31865 #2", mpn: "ADI MAX31865ATP+", x: 98.0, y: 22.0, size: [5.0, 5.0], height: 0.8, rot: 0, side: "top"}
+  - {ref: "U_TC1", desc: "MAX31856 #1", mpn: "ADI MAX31856MUD+", x: 91.0, y: 31.5, size: [5.0, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_TC2", desc: "MAX31856 #2", mpn: "ADI MAX31856MUD+", x: 98.0, y: 31.5, size: [5.0, 6.4], height: 1.2, rot: 0, side: "top"}
+  - {ref: "U_ENC1", desc: "AM26LV32 #1", mpn: "TI AM26LV32EIDR", x: 102.0, y: 16.0, size: [10.0, 6.0], height: 1.75, rot: 0, side: "bottom"}
+  - {ref: "U_ENC2", desc: "AM26LV32 #2", mpn: "TI AM26LV32EIDR", x: 102.0, y: 23.0, size: [10.0, 6.0], height: 1.75, rot: 0, side: "bottom"}
+  - {ref: "U_CAN1", desc: "ISOW1044 #1, straddles y = 22", mpn: "TI ISOW1044DFMR ⚠", x: 39.0, y: 22.0, size: [12.8, 10.3], height: 2.65, rot: 0, side: "top"}
+  - {ref: "U_CAN2", desc: "ISOW1044 #2, straddles y = 22", mpn: "TI ISOW1044DFMR ⚠", x: 53.0, y: 22.0, size: [12.8, 10.3], height: 2.65, rot: 0, side: "top"}
+  - {ref: "U_485_1", desc: "ADM2587E #1 on +3V3, straddles y = 22", mpn: "ADI ADM2587EBRWZ", x: 67.0, y: 22.0, size: [12.8, 10.3], height: 2.65, rot: 0, side: "top"}
+  - {ref: "U_485_2", desc: "ADM2587E #2 on +3V3, straddles y = 22", mpn: "ADI ADM2587EBRWZ", x: 81.0, y: 22.0, size: [12.8, 10.3], height: 2.65, rot: 0, side: "top"}
+heat_sources:   # w_typ / w_max in W, from EE 6.2 (max = rated-load inside-enclosure dissipation)
+  - {id: HS_MCU,   part: U_MCU,  x: 92.0, y: 50.0, size_x: 22.0, size_y: 22.0, w_typ: 0.9, w_max: 1.4, note: "MCU + PHY + memories group"}
+  - {id: HS_5V,    part: U_5V,   x: 66.0, y: 40.0, size_x: 14.0, size_y: 14.0, w_typ: 0.4, w_max: 1.2, note: "5 V and 3.3 V converters + LDO + eFuse losses 1.7 W in total"}
+  - {id: HS_DO,    part: U_DO,   x: 108.0, y: 75.5, size_x: 7.0, size_y: 7.0, w_typ: 0.3, w_max: 2.5, note: "MAX14912 8 x 0.5 A; budget bound, formula in EE 6.2 (RON max from the DS ⚠)"}
+  - {id: HS_DI,    part: U_DI1,  x: 91.0, y: 76.0, size_x: 15.0, size_y: 5.0, w_typ: 0.4, w_max: 0.9, note: "MAX22190 x2: 16 x 2.4 mA x 24 V"}
+  - {id: HS_RLY,   part: K1,     x: 14.5, y: 68.75, size_x: 20.0, size_y: 31.0, w_typ: 0.4, w_max: 2.4, note: "4 coils 0.8 W + 4 contacts 2 A x 0.1 Ohm = 1.6 W"}
+  - {id: HS_COMMS, part: U_CAN1, x: 60.0, y: 22.0, size_x: 55.0, size_y: 10.3, w_typ: 0.6, w_max: 1.6, note: "ISOW1044 x2 + ADM2587E x2"}
+  - {id: HS_AO,    part: U_AO1,  x: 42.0, y: 72.0, size_x: 20.0, size_y: 6.4, w_typ: 0.5, w_max: 0.5, note: "rated 250 Ohm load; 0 Ohm fault 1.2 W"}
+  - {id: HS_ECAT,  part: U_ECAT, x: 109.0, y: 31.0, size_x: 9.0, size_y: 9.0, w_typ: 0.6, w_max: 0.8, variant: FULL}
+power:
+  input: {v_min: 18.0, v_max: 32.0, input_w_max: 14.4, input_a_at_18v: 0.80, input_a_at_24v: 0.60, efuse_ilim_a: 1.0}
+  internal_dissipation_rated_w: {logic: 8.0, field: 4.1, relay_contacts: 1.6, total: 13.7}
+  internal_dissipation_derated_50c_w: 10.6
+  enclosure_conductance_w_per_k: {surfaces: 0.35, area_m2: 0.0367, h_w_m2k: 9.5, vents: "chimney term 0.0146 x dT^1.5 (A_eff 307 mm2, H 0.094 m, Cd 0.6)"}
+  internal_air_rise_k: {rated_13_7w: 31.7, derated_10_6w: 25.0, typical_4_6w: 11.5}
+  internal_air_max_c: {at_40c_rated: 71.7, at_50c_derated: 75.0}
+  rating: "-25...+50 °C ambient; full rated load to +40 °C; +40...+50 °C: total DO current and relay current derated linearly to 50 % at +50 °C"
+keepouts:   # members must lie inside, straddle parts cross the barrier line, excluded must lie outside
+  - {name: "Field DI/DO domain (24V_IO, isolated)", side: both, shape: rect, x1: 72.0, y1: 68.0, x2: 149.5, y2: 100.0, barrier: {y: 68.0, x1: 72.0, x2: 149.5, note: "single barrier line; the isolators straddle it; the left edge x 72 is crossed by nothing"}, creepage: 2.0, clearance: 1.5, isolation: "functional, 500 V AC 60 s (EE 3, T9a)", members: [J_DI, J_DO, J_PIO, U_DI1, U_DI2, U_DO, U_ISOPWR, F_IO, LED_IOPWR, LED_DI1, LED_DI2, LED_DI3, LED_DI4, LED_DI5, LED_DI6, LED_DI7, LED_DI8, LED_DI9, LED_DI10, LED_DI11, LED_DI12, LED_DI13, LED_DI14, LED_DI15, LED_DI16, LED_DO1, LED_DO2, LED_DO3, LED_DO4, LED_DO5, LED_DO6, LED_DO7, LED_DO8], straddle: [U_ISOF1, U_ISOF2, U_ISOF3], excluded: [J_AI, J_AO, J_ETH, U_PHY, U_MCU, LED_PWR, LED1, LED2, LED3, H3]}
+  - {name: "Relay contacts (SELV <= 30 V) to logic", side: both, shape: rect, x1: 2.5, y1: 52.0, x2: 27.5, y2: 100.0, creepage: 2.0, clearance: 1.5, members: [J_RLY1, J_RLY2, K1, K2, K3, K4], excluded: [LED_K1, LED_K2, LED_K3, LED_K4, H1, J_AI, J_AO], exception: "relay coil pins and the coil traces enter from the lower edge y 52 through a 2.0 mm corridor; contact copper stays inside"}
+  - {name: "Isolated CAN/RS-485 domains", side: both, shape: rect, x1: 32.0, y1: 0.0, x2: 88.0, y2: 22.0, barrier: {y: 22.0, x1: 32.0, x2: 88.0}, creepage: 2.0, clearance: 1.5, isolation: "functional, 1 kV DC test to logic (EE 3, T9b); channel to channel not tested", members: [J_CAN, J_485], straddle: [U_CAN1, U_CAN2, U_485_1, U_485_2], excluded: [J_PWR, J_TMP, J_ENC, LED_CAN1, LED_CAN2, LED_485_1, LED_485_2]}
+  - {name: "Analog AFE quiet zone, AI/AO", side: top, shape: rect, x1: 28.0, y1: 50.0, x2: 70.0, y2: 87.0, members: [U_AO1, U_AO2, U_AIBUF, U_LOOP], excluded: [U_232, U_5V, L_5V, U_3V3, U_ISOF1, K1, K2, K3, K4], note: "no switching nodes; AGND pour; terminal pins enter from y 87.5 upward"}
+  - {name: "Analog quiet zone, RTD/TC", side: top, shape: rect, x1: 88.0, y1: 13.0, x2: 104.0, y2: 38.0, members: [U_RTD1, U_RTD2, U_TC1, U_TC2], excluded: [U_ECAT, U_PHY, U_CAN1, U_485_2, SW_B1], note: "no switching nodes; AGND pour; isothermal copper for the cold junctions"}
+  - {name: "Light-pipe array footprint (parts <= 2.5 mm under the pipes' entry)", side: top, shape: rect, x1: 77.0, y1: 80.0, x2: 140.0, y2: 87.0, members: [LED_DI1, LED_DI2, LED_DI3, LED_DI4, LED_DI5, LED_DI6, LED_DI7, LED_DI8, LED_DI9, LED_DI10, LED_DI11, LED_DI12, LED_DI13, LED_DI14, LED_DI15, LED_DI16, LED_DO1, LED_DO2, LED_DO3, LED_DO4, LED_DO5, LED_DO6, LED_DO7, LED_DO8], excluded: [U_DO, U_DI1, U_DI2, J_DI, J_DO]}

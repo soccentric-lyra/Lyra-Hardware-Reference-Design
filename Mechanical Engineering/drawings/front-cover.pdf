@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 512 >>
+stream
+BT /F1 9 Tf 36 800 Td
+(Lyra rev-A - front-cover) Tj
+0 -12 Td
+(FrontCover PC/ABS UL 94 V-0 RAL 7016) Tj
+0 -12 Td
+(Main face inner 34.5 / outer 37.0 from back outer face) Tj
+0 -12 Td
+(Service bay x134..152.75 y6..70; floor y37..70 z20.5..23.0) Tj
+0 -12 Td
+(RJ45 openings 17.0 x 14.5; USB-C reliefs 13.35 x 7.5) Tj
+0 -12 Td
+(B1 plunger guide dia 4.2; 37 light-pipe seats dia +0.1) Tj
+0 -12 Td
+(Side label recess 60 x 34; front label recess 60 x 15) Tj
+0 -12 Td
+(General tolerance ISO 2768-mK; colour RAL 7016) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000804 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+874
+%%EOF

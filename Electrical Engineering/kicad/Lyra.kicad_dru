@@ -1,0 +1,13 @@
+(version 1)
+# Lyra rev-A custom rules: minimum copper clearance rules across functional isolation domains
+# FE is the functional-earth bonding net; it is intentionally coupled to 0V_IO
+# through the R_FE2 || C_FE2 and TVS network and is excluded from the barrier rule.
+(rule "barrier_iso_field"
+  (constraint clearance (min 0.127mm))
+  (condition "(A.NetClass == 'ISO_FIELD' && B.NetClass != 'ISO_FIELD' && B.NetName != 'unconnected-*' && B.NetName != 'FE') || (B.NetClass == 'ISO_FIELD' && A.NetClass != 'ISO_FIELD' && A.NetName != 'unconnected-*' && A.NetName != 'FE')"))
+(rule "barrier_iso_comms"
+  (constraint clearance (min 0.127mm))
+  (condition "(A.NetClass == 'ISO_COMMS' && B.NetClass != 'ISO_COMMS' && B.NetName != 'unconnected-*' && B.NetName != 'FE') || (B.NetClass == 'ISO_COMMS' && A.NetClass != 'ISO_COMMS' && A.NetName != 'unconnected-*' && A.NetName != 'FE')"))
+(rule "barrier_iso_relay"
+  (constraint clearance (min 0.127mm))
+  (condition "(A.NetClass == 'ISO_RELAY' && B.NetClass != 'ISO_RELAY' && B.NetName != 'unconnected-*' && B.NetName != 'FE') || (B.NetClass == 'ISO_RELAY' && A.NetClass != 'ISO_RELAY' && A.NetName != 'unconnected-*' && A.NetName != 'FE')"))

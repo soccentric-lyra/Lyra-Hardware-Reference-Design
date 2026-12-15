@@ -1,0 +1,120 @@
+MPN,Manufacturer,Alt MPN,Description
+Keystone 3034,Keystone,,CR2032 RTC battery holder
+GRM155R71C104KA88D,Murata,,10nF C
+GRM155R71C103KA01D,Murata,,10nF C
+EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer
+GRM31CR61C226KE15L,Murata,,22uF C
+GRM31CR61H106KA12L,Murata,,10uF C
+GRM155R61C105KA12D,Murata,,1uF C
+GRM155R71H102KA01D,Murata,,1nF C
+GRM188R61C225KE15D,Murata,,2.2uF C
+GRM1555C1H8R2DA01D,Murata,,8.2pF C
+GRM1555C1H180JA01D,Murata,,18pF C
+SMBJ33A,Littelfuse,,TVS 24 V logic input
+SMBJ33CA,Littelfuse,,Surge TVS to FE
+BAT54C,Nexperia,,VBAT OR diode
+TPD2E2U06DRLR,TI,,Service USB ESD
+TBU-CA025-200-WH,Bourns,,AI current limiter
+SMBJ28CA,Littelfuse,,AI TVS
+SMAJ33A,Littelfuse,,DAC AVDD clamp
+SMBJ30CA,Littelfuse,,AO output TVS
+PESD2CAN,Nexperia,,CAN ESD
+SM712-02HTG,Littelfuse,,RS-485 ESD
+TPD4E05U06DQAR,TI,,RS-232 ESD
+0456006.ER,Littelfuse,,24V_IO 6 A fuse
+"Phoenix Contact MSTBA 2,5/5-G-5,08",Phoenix Contact,,24 V DC logic supply pluggable terminal
+TC2030-CTX-NL pads,Tag-Connect,,Tag-Connect TC2030 SWD pads
+FTSH-105-01-L-DV-K,Samtec,,10-pin Cortex debug header (DNP hand-fit)
+Molex 104031-0811,Molex,,"microSD push-push socket, SPI4 mode"
+Wurth WE-RJ45 LAN vertical,Wurth Elektronik,,10/100 vertical top-entry RJ45 magjack with LEDs
+Wurth 632723300011,Wurth Elektronik,,Service USB-C 2.0 vertical receptacle
+"raised angled 3.5 mm header, 4 pos",Phoenix Contact,,24 V isolated I/O supply input
+"Phoenix Contact MC 1,5/18-G-3,5",Phoenix Contact,,"DI 1-16 terminal, IEC 61131-2 Type 3"
+"raised angled 3.5 mm header, 10 pos",Phoenix Contact,,DO 1-8 high-side terminal
+"Phoenix Contact MC 1,5/6-G-3,5",Phoenix Contact,,"RELAY 1-2 terminal, SELV <= 30 V 2 A"
+"raised angled 3.5 mm header, 6 pos",Phoenix Contact,,"RELAY 3-4 terminal, SELV <= 30 V 2 A"
+"Phoenix Contact MC 1,5/11-G-3,5",Phoenix Contact,,"AI 1-4 terminal, 0-10 V / 4-20 mA, loop supply"
+"raised angled 3.5 mm header, 12 pos",Phoenix Contact,,RTD 1-2 / TC 1-2 terminal
+"raised angled 3.5 mm header, 5 pos",Phoenix Contact,,"RS-232 local terminal, not isolated"
+"Phoenix Contact MC 1,5/16-G-3,5",Phoenix Contact,,ENC 1-2 RS-422 terminal
+Samtec FTSH-110-01-L-DV-K,Samtec,,"2x10 internal expansion header: PWM, CAN3, I2C4, PPS"
+TQ2SA-5V,Panasonic,,"2 A SPDT relay, 5 V coil, SELV <= 30 V"
+XAL6060-472ME,Coilcraft,,5 V buck 4.7 uH inductor
+XFL3012-472MEC,Coilcraft,,3.3 V buck 4.7 uH inductor
+XAL5030-104ME,Coilcraft,,Field buck 100 uH inductor
+LTST-C190GKT,Lite-On,,green 0603 LED
+LTST-C190TBKT,Lite-On,,blue 0603 LED
+LTST-C190KRKT,Lite-On,,red 0603 LED
+LTST-C190AKT,Lite-On,,DO state LED (field side)
+2N7002,Nexperia,,Service FT open-drain control FET
+BSC028N06NS,Infineon,,Reverse-blocking N-FET on 24V_IO
+RC0402FR-071ML,Yageo,,1M R
+RC0402FR-0733KL,Yageo,,33k R
+RC0402FR-07100KL,Yageo,,100k R
+RC0402FR-0724K9L,Yageo,,24k9 R
+RC0402FR-0747KL,Yageo,,47k R
+RC0402FR-0722K1L,Yageo,,22k1 R
+RC0402FR-0717K4L,Yageo,,17k4 R
+RC0402FR-07330KL,Yageo,,330k R
+RC0402FR-0722RL,Yageo,,22R R
+RC0402FR-0710KL,Yageo,,10k R
+RC0402FR-071KL,Yageo,,1k R
+RC0402FR-0712K1L,Yageo,,12k1 R
+RC0402FR-075K1L,Yageo,,5k1 R
+RC0402FR-0759KL,Yageo,,59k0 R
+RC0402FR-0722KL,Yageo,,22k R
+RC0402FR-07150RL,Yageo,,150R R
+RC0402FR-07400RL,Yageo,,400R R
+RC0402FR-07100RL,Yageo,,100R R
+RC0402FR-07120RL,Yageo,,120R R
+RC0402FR-074K7L,Yageo,,4k7 R
+KMR231NG LFS,C&K,,Reset tact switch
+JS102011SAQN,C&K,,BOOT0 slide switch
+TDA04H0SB1,C&K,,4-position DIP: CAN1/2 and RS-485 1/2 termination
+TP-1.0,PCB pad,,Test point VIN_LOGIC
+TPS26600PWPR,TI,,"24 V logic eFuse: OVP 33 V, ILIM 1.0 A, reverse blocking"
+LMR33630ADDAR,TI,,"5 V 3 A synchronous buck, 36 V"
+TPS62826DMQR,TI,,3.3 V 3 A buck from +5 V
+TPS7A2033PDBVR,TI,,3.3 V analog LDO from +5 V
+REF3030AIDBZR,TI,,3.000 V ADC reference
+TPS3839K33DBZR,TI,,"3.08 V NRST supervisor, 200 ms"
+TLV3011AIDBVR,TI,,24 V power-fail comparator
+STM32F767ZIT6,STMicroelectronics,,"STM32F767ZIT6 Arm Cortex-M7 MCU, LQFP-144, -40..85 C"
+THGBMNG5D1LBAIL,Kioxia,,"4 GB industrial eMMC 5.1, SDMMC1 4-bit"
+W25Q128JVSIQ,Winbond,,"16 MB QSPI NOR, SOIC-8 208 mil"
+LAN8742Ai-CZ-TR,Microchip,,"10/100 ethernet PHY, industrial grade"
+LAN9252TI/ML,Microchip,,"EtherCAT slave controller, SPI3 mode"
+24AA16T-I/OT,Microchip,,EtherCAT ESC configuration EEPROM
+TLV75533PDBVR,TI,,+3V3_SVC LDO from service VBUS
+FT4232HQ,FTDI,,Quad USB-UART / MPSSE service bridge
+93LC56B-I/OT,Microchip,,FT4232H configuration EEPROM
+SN74AXC4T774PWR,TI,,Ioff level shifter USART3/USART6 to FT
+TUSB320LAIRWBR,TI,,USB-C DRP port controller (user port)
+STMPS2151STR,STMicroelectronics,,"User USB VBUS power switch, 500 mA"
+LM74700QDBVRQ1,TI,,Ideal diode controller on 24V_IO
+LM5017MRE/NOPB,TI,,Field-side 3.3 V 100 mA buck from 24V_IO
+ISO7741DWR,TI,,"Digital isolator 3 fwd / 1 rev, field SPI"
+ISO7742DWR,TI,,"Digital isolator 2 fwd / 2 rev, field SPI and faults"
+ISO7710FDR,TI,,"Single-channel isolator, default low, DO enable"
+MAX22190ATJ+,ADI,,"8-channel isolated digital input serializer, Type 3"
+MAX14912AFM+,ADI,,"8-channel 24 V high-side switch, 0.5 A per channel"
+ULQ2003ATDRQ1,TI,,"7-channel relay driver, 50 V 500 mA"
+TLP3407SRH,Toshiba,,AI shunt select photorelay
+OPA4197IPWR,TI,,Quad analog input buffer
+MAX31865ATP+,ADI,,"RTD-to-digital converter, Pt100/Pt1000"
+MAX31856MUD+,ADI,,Thermocouple-to-digital converter
+DAC8760IPWPR,TI,,16-bit voltage/current analog output
+ISOW1044DFMR,TI,,Isolated CAN transceiver with integrated DC-DC
+TCAN1044AVDRBRQ1,TI,,Non-isolated CAN transceiver for J_EXP
+ADM2587EBRWZ,ADI,,"Isolated RS-485 transceiver, 3.3 V"
+TRS3232EIPWR,TI,,"RS-232 2TX/2RX transceiver, not isolated"
+AM26LV32EIDR,TI,,RS-422 quad differential line receiver
+TPS2553DBVR,TI,,5 V 300 mA encoder supply switch
+TCA6416ARTWR,TI,,"16-bit I2C GPIO expander, 0x20"
+PCA9955BTW,NXP,,"16-channel constant-current LED driver, 0x60"
+24AA025E48T-I/OT,Microchip,,"Board-ID EEPROM and EUI-48 MAC, 0x50"
+TMP1075DGKR,TI,,"Internal air temperature sensor, 0x48"
+SiT2001BI-S2-33E-8.000000,SiTime,,"8.000 MHz active oscillator, HSE bypass"
+ABS07-32.768KHZ-7-T,Abracon,,"32.768 kHz LSE crystal, CL 7 pF"
+ABM8-25.000MHZ-B2-T,Abracon,,25 MHz PHY crystal
+ABM8-12.000MHZ-B2-T,Abracon,,12 MHz FT4232H crystal

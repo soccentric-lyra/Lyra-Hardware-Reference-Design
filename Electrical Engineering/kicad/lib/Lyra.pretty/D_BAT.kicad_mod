@@ -1,0 +1,116 @@
+(footprint "D_BAT"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "7e1638cb-37d3-4e98-8e21-cf2d238e9fc9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "D_BAT"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cd364031-66ab-4c16-81bb-ff323f9228e7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8c1499ea-5795-4b20-ba5f-b12a852042db")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "076c2eda-9345-4797-9277-101e7b39d489")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.5 -1.2)
+		(end 1.5 1.2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "95d278ec-0440-4438-a318-2eb2c0f1a987")
+	)
+	(fp_rect
+		(start -1.75 -1.45)
+		(end 1.75 1.45)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f4396f69-144a-4c1d-9cfb-a32b5040a2bf")
+	)
+	(fp_rect
+		(start -1.5 -1.2)
+		(end 1.5 1.2)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "2da916b1-5063-4397-af5e-5c57d67f8f61")
+	)
+	(pad "1" smd rect
+		(at -1 -0.528)
+		(size 0.7 0.72)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "5d0cd0e0-fccf-4e54-9663-f4f61298aa06")
+	)
+	(pad "2" smd rect
+		(at 1 -0.528)
+		(size 0.7 0.72)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "8c605e88-fcdf-4339-a638-07948ea02220")
+	)
+	(pad "3" smd rect
+		(at 0 0.528)
+		(size 0.7 0.72)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "84692658-2c15-48d7-84f1-81416717216d")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/Lyra.3dshapes/D_BAT.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

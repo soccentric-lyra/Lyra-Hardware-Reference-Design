@@ -1,0 +1,17 @@
+part,qty,material_or_mpn,finish,model_label
+base,1,"PC/ABS UL 94 V-0, RAL 7035, injection moulded (prototype MJF PA12)",VDI 3400 Ref 27,Base
+front-cover,1,"PC/ABS UL 94 V-0, RAL 7016, moulded",VDI 3400 Ref 27,FrontCover
+flap,1,Smoke PC UL 94 V-0,Polished,Flap
+light-pipe-di,1,"Clear PC optical, black separators",SPI A2 optical faces,LightPipeArray_DI
+light-pipe-st,1,Clear PC optical,SPI A2 optical faces,LightPipeArray_ST
+light-pipe-com,1,Clear PC optical,SPI A2 optical faces,LightPipeArray_COM
+plunger-b1,1,PC V-0 / POM,Natural,Plunger_B1
+fe-spring,1,Stainless 1.4310 0.3 mm stamped,Passivated,FESpring
+insert-m3,3,M3 brass heat-set/ultrasonic insert OD 4.0,-,Purchased
+screw-M3x6,3,M3x6 ISO 14580 A2 Torx T10,-,Purchased
+terminal-plug-3.5,12,"Phoenix FMC 1,5/n-ST-3,5 push-in plug",-,Purchased
+terminal-plug-5.08,1,"Phoenix MSTB 2,5/5-ST-5,08 plug",-,Purchased
+fe-spring-wire,1,Stainless contact spring to DIN rail and H1 pad,-,Purchased
+rating-label,1,Laser/3M 7871 60 x 34 mm side rating label,Matte,Purchased
+dust-cap-usb,2,USB-C dust cap,-,Purchased
+dust-cap-rj45,1,RJ45 dust cap (STD) / 3 (FULL),-,Purchased
