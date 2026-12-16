@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "de0094a1-2024-4473-a5c9-61c0cb5e0868")
+		(uuid "fbe7463a-0dcf-4bdf-ad6e-dd355ea81ec3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16,7 +16,7 @@
 	(property "Value" "TP_VIN_LOGIC"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "b342ab0c-dc17-4fa7-94ad-3289989695a4")
+		(uuid "1b97b582-0acf-4829-a54f-be3986c4cc99")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5e7564e0-3f0c-493e-a41b-3bd03d3ae6d9")
+		(uuid "0e316eab-2bc6-446d-bdac-66c2f2fe9fd0")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "ad65e414-669c-4ea1-8841-91b254254d15")
+		(uuid "54bf795c-1c62-4b0b-80c9-edbc2f774a97")
 		(effects
 			(font
 				(size 1.27 1.27)

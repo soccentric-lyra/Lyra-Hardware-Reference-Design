@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "349376d1-8568-499f-bbe2-79a7f2de4f61")
+		(uuid "1caa4963-927c-4346-bc49-d9a21997f00f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16,7 +16,7 @@
 	(property "Value" "LED_DO6"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "77845b06-1417-4fe9-beee-1b5f7d822294")
+		(uuid "53ba2d78-9dab-44af-8ce7-7c5cc5bbcd51")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9e5f2384-6fb5-4529-90a4-8275eb1ab2ec")
+		(uuid "9614a4f3-2bef-429f-aa63-cca58b279dc1")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "359615f9-fa81-4630-b7f7-39e3f68d7b2c")
+		(uuid "763c47e0-6ca3-4eda-bb4d-867d414d6f53")
 		(effects
 			(font
 				(size 1.27 1.27)

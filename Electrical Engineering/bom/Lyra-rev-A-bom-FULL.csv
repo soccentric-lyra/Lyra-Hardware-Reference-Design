@@ -2,7 +2,7 @@ References,Value,Footprint,MPN,Manufacturer,Alt MPN,Description,Qty
 BT1,Keystone 3034,Lyra:BT1,Keystone 3034,Keystone,,CR2032 RTC battery holder,1
 C1,10nF,Capacitor_SMD:C_1206_3216Metric,GRM155R71C104KA88D,Murata,,10nF C,1
 C11 C17 C18 C33 C37 C38,10uF,Capacitor_SMD:C_1206_3216Metric,GRM31CR61H106KA12L,Murata,,10uF C,6
-C12 C14 C15 C30,1uF,Capacitor_SMD:C_0402_1005Metric,GRM155R61C105KA12D,Murata,,1uF C,4
+C12 C14 C15 C30 C46 C47 C55 C74,1uF,Capacitor_SMD:C_0402_1005Metric,GRM155R61C105KA12D,Murata,,"1uF C,Local decoupling for U_3V3A on +3V3A,Local decoupling for U_3V3A on +5V,Local decoupling for U_ENCPWR on +5V,Local decoupling for U_VBUS on +5V",8
 C16,1nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71H102KA01D,Murata,,1nF C,1
 C19 C20,2.2uF,Capacitor_SMD:C_0402_1005Metric,GRM188R61C225KE15D,Murata,,2.2uF C,2
 C2,4.7nF,Capacitor_SMD:C_1206_3216Metric,GRM155R71C104KA88D,Murata,,4.7nF C,1
@@ -11,10 +11,13 @@ C25 C26,22pF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,Murata,,22pF C,2
 C28 C29 C31 C32,18pF,Capacitor_SMD:C_0402_1005Metric,GRM1555C1H180JA01D,Murata,,18pF C,4
 C3,10nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C103KA01D,Murata,,10nF C,1
 C4,470uF 35V,Lyra:C_HOLD1,EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer,1
+C43 C44,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71H104KE14D,Murata,,"Local decoupling for U_LOOP on VIN_LOGIC,Local decoupling for U_PROT on 24V",2
+C45,10uF,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,Murata,,Local decoupling for U_3V3 on +5V,1
 C5,470uF 35V,Lyra:C_HOLD2,EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer,1
 C6,470uF 35V,Lyra:C_HOLD3,EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer,1
+C64,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71E104KE14D,Murata,,Local decoupling for U_RLYDRV on +5V,1
 C7,470uF 35V,Lyra:C_HOLD4,EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer,1
-C8 C23 C24 C27 C35 C36 C39 C40 C41 C42,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,Murata,,100nF C,10
+C8 C23 C24 C27 C35 C36 C39 C40 C41 C42 C48 C49 C50 C51 C52 C53 C54 C56 C57 C58 C59 C60 C61 C62 C63 C65 C66 C67 C68 C69 C70 C71 C72 C73 C75 C76 C77 C78,100nF,Capacitor_SMD:C_0402_1005Metric,GRM155R71C104KA88D,Murata,,"100nF C,Local decoupling for U_232 on +3V3,Local decoupling for U_485_1 on +3V3,Local decoupling for U_485_2 on +3V3,Local decoupling for U_AIBUF on +3V3A,Local decoupling for U_CAN3 on +3V3,Local decoupling for U_CC on +3V3,Local decoupling for U_DI1 on +3V3_F,Local decoupling for U_DI2 on +3V3_F,Local decoupling for U_ECATEEP on +3V3,Local decoupling for U_EEP on +3V3,Local decoupling for U_EMMC on +3V3,Local decoupling for U_ENC1 on +3V3,Local decoupling for U_ENC2 on +3V3,Local decoupling for U_EXP on +3V3,Local decoupling for U_ISOF1 on +3V3,Local decoupling for U_ISOF1 on +3V3_F,Local decoupling for U_ISOF2 on +3V3,Local decoupling for U_ISOF2 on +3V3_F,Local decoupling for U_ISOF3 on +3V3,Local decoupling for U_ISOF3 on +3V3_F,Local decoupling for U_LED on +3V3,Local decoupling for U_REF on +3V3A,Local decoupling for U_RTD1 on +3V3,Local decoupling for U_RTD2 on +3V3,Local decoupling for U_SVCLS2 on +3V3,Local decoupling for U_SVCLS2 on +3V3_SVC,Local decoupling for U_TC2 on +3V3,Local decoupling for U_TMP on +3V3",38
 C9 C10 C13 C34,22uF,Capacitor_SMD:C_1206_3216Metric,GRM31CR61C226KE15L,Murata,,22uF C,4
 D1,SMBJ33A,Lyra:D_TVS1,SMBJ33A,Littelfuse,,TVS 24 V logic input,1
 D10,SMBJ33A,Lyra:D_TVS2,SMBJ33A,Littelfuse,,24V_IO TVS,1
@@ -125,7 +128,7 @@ R10 R39 R42 R45 R48,22k1,Resistor_SMD:R_0402_1005Metric,RC0402FR-0722K1L,Yageo,,
 R12,17k4,Resistor_SMD:R_0402_1005Metric,RC0402FR-0717K4L,Yageo,,17k4 R,1
 R14,330k,Resistor_SMD:R_0402_1005Metric,RC0402FR-07330KL,Yageo,,330k R,1
 R15,22R,Resistor_SMD:R_0402_1005Metric,RC0402FR-0722RL,Yageo,,22R R,1
-R17 R22 R24 R25 R29 R36 R37 R40 R43 R46 R49 R26,10k,Resistor_SMD:R_0402_1005Metric,RC0402FR-0710KL,Yageo,,10k R,12
+R17 R22 R24 R25 R29 R36 R37 R40 R43 R46 R49 R73 R74 R75 R76 R77 R26,10k,Resistor_SMD:R_0402_1005Metric,RC0402FR-0710KL,Yageo,,10k R,17
 R18 R19 R20 R21,1k,Resistor_SMD:R_0402_1005Metric,RC0402FR-071KL,Yageo,,1k R,4
 R23,12k1,Resistor_SMD:R_0402_1005Metric,RC0402FR-0712K1L,Yageo,,12k1 R,1
 R27 R28,5k1,Resistor_SMD:R_0402_1005Metric,RC0402FR-075K1L,Yageo,,5k1 R,2

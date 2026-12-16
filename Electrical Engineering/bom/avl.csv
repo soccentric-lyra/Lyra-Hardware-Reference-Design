@@ -5,11 +5,14 @@ GRM155R71C103KA01D,Murata,,10nF C
 EEE-FK1V471P,Panasonic,,Hold-up 470 uF 35 V polymer
 GRM31CR61C226KE15L,Murata,,22uF C
 GRM31CR61H106KA12L,Murata,,10uF C
-GRM155R61C105KA12D,Murata,,1uF C
+GRM155R61C105KA12D,Murata,,"1uF C,Local decoupling for U_3V3A on +3V3A,Local decoupling for U_3V3A on +5V,Local decoupling for U_ENCPWR on +5V,Local decoupling for U_VBUS on +5V"
 GRM155R71H102KA01D,Murata,,1nF C
 GRM188R61C225KE15D,Murata,,2.2uF C
 GRM1555C1H8R2DA01D,Murata,,8.2pF C
 GRM1555C1H180JA01D,Murata,,18pF C
+GRM155R71H104KE14D,Murata,,"Local decoupling for U_LOOP on VIN_LOGIC,Local decoupling for U_PROT on 24V"
+GRM31CR71E106KA12L,Murata,,Local decoupling for U_3V3 on +5V
+GRM155R71E104KE14D,Murata,,Local decoupling for U_RLYDRV on +5V
 SMBJ33A,Littelfuse,,TVS 24 V logic input
 SMBJ33CA,Littelfuse,,Surge TVS to FE
 BAT54C,Nexperia,,VBAT OR diode

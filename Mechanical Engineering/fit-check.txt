@@ -1,9 +1,9 @@
 # Lyra rev-A enclosure fit-check
-PCB STEP: /work/build/3d/Lyra.step
-PCB STEP SHA-256: 5cb920c40dbfc30e17e6d74d033edfc13c505515627a7ad2be0ed7a289c56eb7
-Assembly STEP SHA-256: 7b6657fb4c3484aca2aa25d2ad6d5cd924b4f9eec489d6b06f147085b345df22
+PCB STEP: /repo/platforms/lyra/build/.work/3d/Lyra.step
+PCB STEP SHA-256: 5ccbda5e083ff26dd4e340a84f1117ead2116afb69468837151c6463bcd35d01
+Assembly STEP SHA-256: 3b10f06530059799ec94583a19b09759d562c929b3d6e1a083c8d6d0ce172566
 [PASS] 01 Envelope matches YAML 157.5 x 106.0 x 37.0: X -2.75..154.75, Y -3.00..103.00, Zmax 37.00, derived depth 37.00
-[PASS] 02 Real PCB STEP imported and placed at PCB datum: step=Lyra.step sha256=5cb920c40dbfc30e bbox=(0.0..152.0, -0.8..100.8, 5.9..27.1) datum z=8.5
+[PASS] 02 Real PCB STEP imported and placed at PCB datum: step=Lyra.step sha256=5ccbda5e083ff26d bbox=(0.0..152.0, -0.8..100.8, 5.9..27.1) datum z=8.5
 [PASS] 03 Board fits guide slots and Y end clearance: slot span 152.50, board 152.0, play 0.50 (range 0.15..0.95), end clearance 1.0 per side
 [PASS] 04 PCB sits on bosses and has no interference with housing solids: 3 bosses contact within 0.02 mm; common volumes={'Base': 0.0, 'FrontCover': 0.0, 'Flap': 0.0, 'FESpring': 0.0, 'Plunger_B1': 0.0, 'LightPipeArray_DI': 0.0, 'LightPipeArray_ST': 0.0, 'LightPipeArray_COM': 0.0}; failing={}
 [PASS] 05 Terminal windows, webs and front openings match YAML: 13 terminal windows, min web 1.50 mm >= 1.5; RJ45 17.0 x 14.5; USB reliefs 13.35 x 7.5
