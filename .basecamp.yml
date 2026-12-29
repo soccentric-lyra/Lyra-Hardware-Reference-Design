@@ -1,0 +1,7 @@
+# Basecamp pipeline. Stages run in order; the first failure stops the run.
+# Hardware design sources; make build is the standard no-op entry point.
+version: 1
+
+stages:
+  - name: build
+    run: make build
