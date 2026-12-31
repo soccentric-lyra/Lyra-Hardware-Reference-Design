@@ -31,12 +31,10 @@ help:
 setup:
 	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no setup step."
 
-# Standard fleet targets: every repository exposes setup/build/test/lint.
 .PHONY: test
 test:
 	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no test step."
 
-# Standard fleet targets: every repository exposes setup/build/test/lint.
 .PHONY: lint
 lint:
 	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no lint step."
