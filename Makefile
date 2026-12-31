@@ -25,3 +25,18 @@ help:
 	@echo "  make rebuild  Clean, then build (no-op)"
 	@echo "  make clean    Print a no-op clean message"
 	@echo "  make help     Show this help"
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: setup
+setup:
+	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no setup step."
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: test
+test:
+	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no test step."
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: lint
+lint:
+	@echo "Lyra-Hardware-Reference-Design: not applicable: this repository has no lint step."
